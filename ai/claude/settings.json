@@ -6,7 +6,12 @@
     "EDITOR": "code --wait",
     "VISUAL": "code --wait"
   },
-  "includeCoAuthoredBy": false,
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "autoMemoryEnabled": false,
   "permissions": {
     "allow": [],
     "deny": [
@@ -249,7 +254,7 @@
       "effortLevel": "high"
     },
     "claude-opus-5-5": {
-      "effortLevel": "medium"
+      "effortLevel": "xhigh"
     },
     "claude-sonnet-5-5": {
       "effortLevel": "medium"
