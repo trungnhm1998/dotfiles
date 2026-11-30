@@ -11,6 +11,14 @@ Komorebic(cmd) {
     RunWait(format("komorebic.exe {}", cmd), , "Hide")
 }
 
+; Orientation-driven layouts: portrait monitor -> rows, landscape -> bsp (orientation-layouts.ps1).
+; 3s delay lets komorebi finish its own monitor reconcile after a rotate/plug/unplug.
+OrientationLayouts(*) {
+    Run('pwsh -NoProfile -WindowStyle Hidden -File "' EnvGet("USERPROFILE") '\.config\komorebi\orientation-layouts.ps1"', , "Hide")
+}
+OnMessage(0x7E, (*) => SetTimer(OrientationLayouts, -3000))   ; WM_DISPLAYCHANGE
+SetTimer(OrientationLayouts, -3000)                            ; once at startup
+
 ; ============================================================
 ; Binding modes — engine + OSD
 ;   g_mode: "" | "resize" | "service"
