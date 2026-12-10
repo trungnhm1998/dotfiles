@@ -76,6 +76,7 @@ After editing: test the actual symlink creation, source shell configs to confirm
 | `.config/komorebi` | `$HOME\.config\komorebi` |
 | `.config/kanata` | `$HOME\.config\kanata` (Kanata 60%-keyboard remapper; **Windows uses `kanata.win.kbd`** — the macOS `kanata.kbd` has `fn`/media keys that won't compile here. Driver-free LLHOOK; "gaming" = `kanata.exe` stopped. Toggle: YASB `kanata_toggle` pill, `Hyper+G`, pwsh `kbd` (`-State`/`-Off`), or service-mode `g` (both). Startup is owned by the `dotfiles-profile-boot` profile task (work boots start it, gaming boots keep it off) — no standalone logon task.) |
 | `.config/profile` | `$HOME\.config\profile` (gaming/work profile toggle — `profile-toggle.ps1` engine + `$Apps` table; entry points: pwsh `game`/`game -Off` (alias `ungame`, restores the pre-game snapshot at `~/.config/dotfiles/profile-snapshot.json`)/`work`, YASB pill, AHK service-mode `g`, Raycast. Marker `~/.config/dotfiles/profile` drives the `dotfiles-profile-boot` logon task; elevated ops via `dotfiles-profile-elevated`. Design: `docs/specs/2026-07-13-gaming-profile-design.md` + `docs/specs/2026-09-02-gaming-session-snapshot-design.md`) |
+| `.config/textfix` | `$HOME\.config\textfix` (Hyper+E rewrites the selected text: `textfix.ahk`, `#Include`d by `komorebi.ahk`, calls `textfix.ps1` -> `claude -p --model haiku`, falling back to the local llama-swap model on 8090 (needs `ai on`). Design: `docs/superpowers/specs/2026-12-10-textfix-design.md`) |
 | `.config/wsl/wslconfig` | `$HOME\.wslconfig` (WSL2 VM limits: 24GB/12cpu, dropcache reclaim; applies after `wsl --shutdown`) |
 | `.config/bf6/user.cfg` | `$HOME\Documents\Battlefield 6\settings\steam\user.cfg` (BF6 console cvars: single-number FPS overlay top-right, motion blur and DOF off. PROFSAVE graphics keys are patched separately by `.config/bf6/bf6-settings.ps1`, not symlinked, because BF6 rewrites that file. Design: `docs/specs/2026-07-31-bf6-competitive-config-design.md`) |
 | `.config/yasb` | `$HOME\.config\yasb` (Windows status bar; reload with `yasbc reload`; `Hyper+B` / pwsh `bar` toggle the bar AND komorebi's work-area offsets via `yasb-toggle.ps1` — offsets read live from komorebi.json) |
@@ -203,6 +204,7 @@ end
 | stackline (macOS) | `.config/hammerspoon/stackline/` (vendored `poddarh` fork) + `stackline_config.lua` (Frappe overrides); notes `docs/superpowers/stackline-fork-notes.md` |
 | Kanata (macOS) | `.config/kanata/kanata.kbd` (+ `dev.kanata.kanata.plist`) · `.config/kanata/kanata-flip.sh` (WORK/GAME flip: bar pill click or `Hyper+G`) |
 | Profile toggle (Windows) | `.config/profile/profile-toggle.ps1` (engine; `game`/`ungame`/`work` in pwsh) · `.config/profile/profile-elevated.ps1` (elevated task body) |
+| textfix (Windows) | `.config/textfix/textfix.ps1` (engine + `textfix.Tests.ps1` Pester) · `.config/textfix/textfix.ahk` (Hyper+E) |
 | BF6 settings (Windows) | `.config/bf6/user.cfg` (symlinked cvars) - `.config/bf6/bf6-settings.ps1` (`-Verify` to audit, no args to patch PROFSAVE; refuses while bf6.exe runs) |
 | Zed | `zed/settings.unix.json` (mac/Linux), `zed/settings.windows.json` (Windows), `zed/keymap.json` |
 | IdeaVim | `.ideavimrc` |

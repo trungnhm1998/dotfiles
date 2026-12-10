@@ -169,6 +169,9 @@ OLED_Toggle(*) {                             ; cycle: static -> invisible -> agg
 ; Status-bar toggle (YASB stop/start + komorebi work-area offsets) — mirrors pwsh `bar`.
 ^!+#b::Run('pwsh -NoProfile -WindowStyle Hidden -File "' EnvGet("USERPROFILE") '\.config\yasb\yasb-toggle.ps1"', , "Hide")
 
+; textfix: Hyper+E rewrites the selected text (Claude, local-model fallback).
+#Include "%A_ScriptDir%\..\textfix\textfix.ahk"
+
 ; ============================================================
 ; Hyper (^!+#) — focus / act layer
 ; ============================================================

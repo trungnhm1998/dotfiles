@@ -63,6 +63,12 @@ $symlinks = @(
         Description = "Kanata keyboard remapper (Windows 60%)"
     }
     @{
+        Source      = "$dotfilesRoot\.config\textfix"
+        Target      = "$HOME\.config\textfix"
+        IsDirectory = $true
+        Description = "textfix hotkey English fixer"
+    }
+    @{
         Source      = "$dotfilesRoot\.config\profile"
         Target      = "$HOME\.config\profile"
         IsDirectory = $true
