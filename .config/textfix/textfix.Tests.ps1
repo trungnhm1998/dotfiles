@@ -17,6 +17,29 @@ Describe 'Clear-ModelOutput' {
   It 'keeps the input trailing newline' {
     Clear-ModelOutput "Hello.`n`n" "helo`n" | Should -Be "Hello.`n"
   }
+  It 'keeps a lead-in style first line the input had' {
+    Clear-ModelOutput "Here is the agenda:`n- Item one" "here is the agenda:`n- item one" |
+      Should -Be "Here is the agenda:`n- Item one"
+  }
+  It 'strips a lead-in followed by a code fence' {
+    $f = '```'
+    Clear-ModelOutput "Here is the corrected text:`n`n$f`nHello.`n$f" 'helo' | Should -Be 'Hello.'
+  }
+}
+
+Describe 'Invoke-TextFix input wrapping' {
+  It 'sends the selection to Claude inside <text> tags' {
+    Mock Invoke-ClaudeFix { 'Fixed.' }
+    Invoke-TextFix -Text 'can you fix this sentance for me' | Out-Null
+    Should -Invoke Invoke-ClaudeFix -ParameterFilter { $Text -eq "<text>`ncan you fix this sentance for me`n</text>" }
+  }
+}
+
+Describe 'Invoke-LocalFix parsing' {
+  It 'returns the first choice content' {
+    Mock Invoke-RestMethod { [pscustomobject]@{ choices = @([pscustomobject]@{ message = [pscustomobject]@{ content = 'Fixed.' } }) } }
+    Invoke-LocalFix -Text 'x' -Prompt 'p' | Should -Be 'Fixed.'
+  }
 }
 
 Describe 'Invoke-TextFix' {
