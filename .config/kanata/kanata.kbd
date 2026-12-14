@@ -35,6 +35,7 @@
   ;; chords between mapped keys resolve on the opposite-hand release.
   ht  200
   hth 350    ;; Hyper/Meh — worst misfire cost, longer guard
+  tr  200    ;; tap then re-press within this = held letter (kk -> kkkk), not the mod
 )
 
 (defalias
@@ -51,19 +52,19 @@
   ;; (timeout hold) is MANDATORY — tap-hold-opposite-hand* is the only tap-hold
   ;; family defaulting the timeout to tap, and without it a solo hold emits a
   ;; repeating letter and Cmd+click dies.
-  a    (tap-hold-opposite-hand-release $ht a lctl (timeout hold))
-  s    (tap-hold-opposite-hand-release $ht s lalt (timeout hold))
-  d    (tap-hold-opposite-hand-release $ht d lmet (timeout hold))
-  f    (tap-hold-opposite-hand-release $ht f lsft (timeout hold))
-  j    (tap-hold-opposite-hand-release $ht j rsft (timeout hold))
-  k    (tap-hold-opposite-hand-release $ht k rmet (timeout hold))
-  l    (tap-hold-opposite-hand-release $ht l ralt (timeout hold))
-  scln (tap-hold-opposite-hand-release $ht ; rctl (timeout hold))
+  a    (tap-hold-opposite-hand-release $ht a lctl (timeout hold) (tap-repress-timeout $tr))
+  s    (tap-hold-opposite-hand-release $ht s lalt (timeout hold) (tap-repress-timeout $tr))
+  d    (tap-hold-opposite-hand-release $ht d lmet (timeout hold) (tap-repress-timeout $tr))
+  f    (tap-hold-opposite-hand-release $ht f lsft (timeout hold) (tap-repress-timeout $tr))
+  j    (tap-hold-opposite-hand-release $ht j rsft (timeout hold) (tap-repress-timeout $tr))
+  k    (tap-hold-opposite-hand-release $ht k rmet (timeout hold) (tap-repress-timeout $tr))
+  l    (tap-hold-opposite-hand-release $ht l ralt (timeout hold) (tap-repress-timeout $tr))
+  scln (tap-hold-opposite-hand-release $ht ; rctl (timeout hold) (tap-repress-timeout $tr))
 
-  z    (tap-hold-opposite-hand-release $hth z @hyp (timeout hold))
-  x    (tap-hold-opposite-hand-release $hth x @meh (timeout hold))
-  dot  (tap-hold-opposite-hand-release $hth . @meh (timeout hold))
-  slsh (tap-hold-opposite-hand-release $hth / @hyp (timeout hold))
+  z    (tap-hold-opposite-hand-release $hth z @hyp (timeout hold) (tap-repress-timeout $tr))
+  x    (tap-hold-opposite-hand-release $hth x @meh (timeout hold) (tap-repress-timeout $tr))
+  dot  (tap-hold-opposite-hand-release $hth . @meh (timeout hold) (tap-repress-timeout $tr))
+  slsh (tap-hold-opposite-hand-release $hth / @hyp (timeout hold) (tap-repress-timeout $tr))
 
   ;; Space: tap = Space, hold = nav layer. Plain tap-hold (timeout-only) so
   ;; fast space->letter rolls never trigger the layer.
