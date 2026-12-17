@@ -827,3 +827,6 @@ function PSConsoleHostReadLine {
 # rewrite set, mutated after the DO-NOT-MODIFY block so coreutils updates don't clobber this
 $null = $script:__COREUTILS__.Remove('ls')
 $null = $script:__COREUTILS__.Remove('la')
+
+function Stop-Desktop { komorebic stop --ahk --masir; yasbc stop; Stop-Process -Name AutoHotkey* -ErrorAction SilentlyContinue }
+Set-Alias kstop Stop-Desktop
