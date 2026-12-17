@@ -241,17 +241,24 @@ function fix-grammar
     }
     end
     {
-        $script = "$HOME\dotfiles\scripts\fix-grammar.ps1"
-        if ($buf.Count -gt 0)
-        {
-            ($buf -join "`n") | & $script
+        # Same engine as Hyper+E; dot-sourcing loads its functions into this scope only.
+        . "$HOME\dotfiles\.config\textfix\textfix.ps1"
+        $text = if ($buf.Count -gt 0)
+        { $buf -join "`n"
         } elseif ($TextArgs.Count -gt 0)
-        {
-            & $script @TextArgs
+        { $TextArgs -join ' '
         } else
-        {
-            & $script
+        { Get-Clipboard -Raw
         }
+        if ([string]::IsNullOrWhiteSpace($text))
+        { Write-Error "fix-grammar: no input - pass text, pipe it, or copy it first"; return
+        }
+        $result = Invoke-TextFix -Text $text
+        if (-not $result)
+        { Write-Error "fix-grammar: Claude and the local model are both unavailable"; return
+        }
+        Set-Clipboard -Value $result.Text
+        $result.Text
     }
 }
 Set-Alias -Name fg -Value fix-grammar
