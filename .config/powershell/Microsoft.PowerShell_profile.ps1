@@ -828,5 +828,5 @@ function PSConsoleHostReadLine {
 $null = $script:__COREUTILS__.Remove('ls')
 $null = $script:__COREUTILS__.Remove('la')
 
-function Stop-Desktop { komorebic stop --ahk --masir; yasbc stop; Stop-Process -Name AutoHotkey* -ErrorAction SilentlyContinue }
+function Stop-Desktop { komorebic stop --ahk --masir; yasbc stop; Stop-Process -Name AutoHotkey* -ErrorAction SilentlyContinue; Stop-Process -Name kanata -ErrorAction SilentlyContinue  }
 Set-Alias kstop Stop-Desktop
