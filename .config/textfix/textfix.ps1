@@ -11,10 +11,13 @@
   Rewrite mode; only 'fix' for now. Tone modes add a prompt in Get-TextFixPrompt.
 .PARAMETER ClaudeExe
   Claude Code executable; overridable for tests and for forcing the fallback.
+.PARAMETER PassThru
+  Also write the fixed text to stdout as UTF-8 (Raycast fullOutput view and its Copy action).
 #>
 param(
   [ValidateSet('fix')][string]$Mode = 'fix',
-  [string]$ClaudeExe = 'claude'
+  [string]$ClaudeExe = 'claude',
+  [switch]$PassThru
 )
 
 function Get-TextFixPrompt {
@@ -143,5 +146,9 @@ if ($MyInvocation.InvocationName -ne '.') {
   $r = Invoke-TextFix -Text $text -Mode $Mode -ClaudeExe $ClaudeExe
   if (-not $r) { exit 1 }
   Set-Clipboard -Value $r.Text
+  if ($PassThru) {
+    [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+    [Console]::Out.Write($r.Text)
+  }
   exit ($r.Backend -eq 'local' ? 2 : 0)
 }
